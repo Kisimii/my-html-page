@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乱世人心：从晚唐到五代 · 阅读指南</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --ink: #1a1008;
+    --vermillion: #c0392b;
+    --gold: #b8860b;
+    --jade: #2e6b4f;
+    --parchment: #fdf6e3;
+    --paper: #f5ede0;
+    --smoke: #6b5b4a;
+    --light-smoke: #d4c4b0;
+    --deep-red: #8b1a1a;
+    --dynasty-blue: #2c4a6e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Serif SC', 'STSong', serif;
+    background-color: var(--parchment);
+    color: var(--ink);
+    line-height: 1.9;
+    font-size: 16px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(160deg, #1a0a05 0%, #3d1a0a 40%, #5c2c10 70%, #2a0f05 100%);
+    color: #f0e0c0;
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a060' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(200,160,96,0.5);
+    color: #c8a060;
+    font-size: 12px;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    margin-bottom: 24px;
+    font-family: 'Noto Sans SC', sans-serif;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: #f5e6cc;
+  }
+  .hero-subtitle {
+    font-size: 18px;
+    color: #c8a060;
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+  }
+  .hero-desc {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 15px;
+    color: #d4b890;
+    line-height: 2;
+    font-style: italic;
+  }
+  .hero-tagline {
+    margin-top: 32px;
+    font-size: 13px;
+    color: rgba(200,168,120,0.7);
+    letter-spacing: 2px;
+  }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0 32px;
+  }
+  .section-number {
+    width: 52px; height: 52px;
+    background: var(--vermillion);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--deep-red);
+    border-bottom: 2px solid var(--light-smoke);
+    padding-bottom: 8px;
+    flex: 1;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--vermillion), var(--gold), var(--jade));
+  }
+  .timeline-item {
+    position: relative;
+    padding: 0 0 40px 70px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 18px;
+    top: 6px;
+    width: 22px; height: 22px;
+    background: var(--paper);
+    border: 3px solid var(--vermillion);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .timeline-dot.gold { border-color: var(--gold); }
+  .timeline-dot.jade { border-color: var(--jade); }
+  .timeline-year {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--smoke);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .timeline-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .timeline-title .event-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    font-family: 'Noto Sans SC', sans-serif;
+    vertical-align: middle;
+  }
+  .tag-war { background: #fee2e2; color: var(--deep-red); }
+  .tag-politics { background: #e0e7ff; color: var(--dynasty-blue); }
+  .tag-change { background: #fef9c3; color: #7a5c00; }
+  .timeline-body { font-size: 15px; color: #3a2a1a; line-height: 1.95; }
+  .timeline-impact {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: rgba(139,26,26,0.06);
+    border-left: 3px solid var(--vermillion);
+    font-size: 14px;
+    color: var(--deep-red);
+    border-radius: 0 4px 4px 0;
+  }
+  .timeline-impact strong { color: var(--deep-red); }
+
+  /* ===== PERSON CARDS ===== */
+  .persons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .person-card {
+    background: var(--paper);
+    border: 1px solid var(--light-smoke);
+    border-radius: 6px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .person-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .person-card.tyrant::before { background: var(--vermillion); }
+  .person-card.warrior::before { background: #b45309; }
+  .person-card.scholar::before { background: var(--dynasty-blue); }
+  .person-card.ruler::before { background: var(--jade); }
+  .person-card.nomad::before { background: #6b21a8; }
+
+  .person-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .person-title {
+    font-size: 12px;
+    color: var(--smoke);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .person-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #3a2a1a;
+  }
+  .person-quote {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.04);
+    border-left: 2px solid var(--gold);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--smoke);
+  }
+  .person-verdict {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--deep-red);
+  }
+
+  /* ===== INSIGHT BOX ===== */
+  .insight-box {
+    background: linear-gradient(135deg, #1a3a2a 0%, #0f2a1a 100%);
+    color: #c8e6d8;
+    padding: 32px 36px;
+    border-radius: 8px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .insight-box::before {
+    content: '"';
+    position: absolute;
+    top: 8px; left: 20px;
+    font-size: 80px;
+    color: rgba(200,230,216,0.15);
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .insight-box p {
+    font-size: 15px;
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+  }
+  .insight-box .insight-source {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(200,230,216,0.6);
+    font-style: italic;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .comparison-table th {
+    background: var(--deep-red);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .comparison-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--light-smoke);
+    line-height: 1.7;
+  }
+  .comparison-table tr:nth-child(even) td { background: rgba(0,0,0,0.03); }
+  .comparison-table tr:hover td { background: rgba(192,57,43,0.05); }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    display: flex;
+    gap: 16px;
+    background: var(--paper);
+    border: 1px solid var(--light-smoke);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+  .callout-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .callout-body { font-size: 15px; line-height: 1.9; }
+  .callout-body strong { color: var(--deep-red); }
+
+  /* ===== DRAMA LINK ===== */
+  .drama-box {
+    background: linear-gradient(135deg, #1a1a3a 0%, #0f0f2a 100%);
+    color: #c8d4f0;
+    padding: 28px 32px;
+    border-radius: 8px;
+    margin: 24px 0;
+    border-left: 4px solid #4a6ee0;
+  }
+  .drama-box h4 {
+    color: #8fa8f0;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .drama-box p { font-size: 15px; line-height: 1.9; }
+
+  /* ===== FLOW CHART ===== */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .flow-step {
+    background: var(--paper);
+    border: 1px solid var(--light-smoke);
+    border-radius: 4px;
+    padding: 8px 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .flow-step.red { border-color: var(--vermillion); color: var(--deep-red); }
+  .flow-step.gold { border-color: var(--gold); color: #7a5c00; }
+  .flow-step.jade { border-color: var(--jade); color: var(--jade); }
+  .flow-arrow { color: var(--smoke); font-size: 18px; }
+
+  /* ===== DYNASTY MAP ===== */
+  .dynasty-map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .dynasty-tile {
+    padding: 14px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .dynasty-tile .name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .dynasty-tile .years { font-size: 12px; opacity: 0.7; margin-bottom: 6px; }
+  .dynasty-tile.north { background: #fee2e2; color: #7f1d1d; }
+  .dynasty-tile.south { background: #dcfce7; color: #14532d; }
+  .dynasty-tile.west { background: #e0e7ff; color: #1e1b4b; }
+
+  /* ===== READING GUIDE ===== */
+  .reading-path {
+    counter-reset: step;
+  }
+  .reading-step {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px dashed var(--light-smoke);
+  }
+  .reading-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 44px; height: 44px;
+    background: var(--dynasty-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .step-content h4 { font-size: 18px; color: var(--dynasty-blue); margin-bottom: 8px; }
+  .step-content p { font-size: 15px; line-height: 1.9; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1a0a05;
+    color: rgba(200,168,120,0.7);
+    text-align: center;
+    padding: 32px;
+    margin-top: 60px;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    text-align: center;
+    margin: 48px 0;
+    color: var(--light-smoke);
+    font-size: 24px;
+    letter-spacing: 12px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .persons-grid { grid-template-columns: 1fr; }
+    .dynasty-map { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 48px 20px 40px; }
+    .container { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">历史阅读指南 · Reading Guide</div>
+  <h1>乱世人心</h1>
+  <div class="hero-subtitle">从晚唐到五代</div>
+  <p class="hero-desc">
+    王宏杰 著 · 四川人民出版社 · 2023<br><br>
+    "五代十国，不足百年，军阀割据，天下大乱，英雄不论出处，帝王起于草莽。"
+  </p>
+  <p class="hero-tagline">◆ &nbsp; 一份写给普通读者的晚唐五代导览 &nbsp; ◆</p>
+</div>
+
+<div class="container">
+
+  <!-- 一、为什么要读这段历史 -->
+  <div class="section-header">
+    <div class="section-number">壹</div>
+    <div class="section-title">为什么这段历史常被遗忘，又为何值得一读？</div>
+  </div>
+
+  <p>中国人背历史朝代，从来是"唐宋元明清"一口气报完。五代十国？跳过去了。这个省略造成了一个错觉：唐宋之间仿佛是平稳过渡，一觉睡过去就换了天地。</p>
+
+  <br>
+  <p>然而现实是，那是将近一百年的人间炼狱。从公元859年裘甫浙东起兵，到979年宋太宗平定北汉，整整一百二十年，中原经历了十六次皇权更迭，其中十一次靠的是篡位、弑君和战争。王宏杰在书中说得直白：这段历史"比三国还要混乱和血腥"。</p>
+
+  <br>
+  <p>但作者同时指出：这段历史"表面上乱，实则是变"。它是中国历史上最重要的"唐宋转型期"——贵族政治的终结、科举阶层的崛起、经济重心的南移，都在这团乱麻里悄悄完成。</p>
+
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>读这本书的三个理由：</strong><br>
+      第一，理解"何为乱世"：理解政权如何在暴力与人性之间倾覆。
+      第二，认识"唐宋转型"：中国现代社会的许多根基，其实在这段乱世里被打下。
+      第三，感受"人心不变"：在一千年前的血雨腥风里，你会看见熟悉的人性——野心、忠义、背叛、温情。
+    </div>
+  </div>
+
+  <div class="drama-box">
+    <h4>📺 &nbsp; 与《太平年》的叙事呼应</h4>
+    <p>热播剧《太平年》以五代乱世为背景，展现了权力更替中小人物的挣扎与选择。王宏杰的这本书与《太平年》的叙事精神高度契合——都拒绝简单地将历史人物划分为"好人/坏人"，而是在乱世的语境下，审视每一个选择背后的处境与人性。剧中的权谋、兵变、割据地图，在此书中都能找到历史坐标。</p>
+  </div>
+
+  <!-- 二、历史背景速览 -->
+  <div class="section-header">
+    <div class="section-number">贰</div>
+    <div class="section-title">历史背景速览：乱世从何而来？</div>
+  </div>
+
+  <p>要读懂五代，必须先理解大唐是如何被蛀空的。这本书的切入点非常聪明——它不从五代本身讲起，而是追溯到晚唐的两场几乎被遗忘的动乱。</p>
+
+  <br>
+
+  <div class="flow">
+    <div class="flow-step red">安史之乱<br><small>755-763</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">藩镇割据<br><small>积重难返</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step gold">裘甫庞勋之乱<br><small>859-869</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step red">黄巢起义<br><small>875-884</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step jade">五代十国<br><small>907-979</small></div>
+  </div>
+
+  <br>
+
+  <p>大唐的衰落是一个过程，不是一夜之间。"安史之乱"固然是转折点，但真正埋下覆灭种子的，是两个普通人的绝望选择。</p>
+
+  <!-- 三、大事件时间线 -->
+  <div class="section-header">
+    <div class="section-number">叁</div>
+    <div class="section-title">大事件时间线：从种子到崩盘</div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">859—860年</div>
+      <div class="timeline-title">裘甫之乱 <span class="event-tag tag-war">战争</span></div>
+      <div class="timeline-body">
+        浙江盐贩裘甫占领象山、攻击绍兴，在浙东掀起八个月的动乱。官府派儒将王式借助吐蕃骑兵才得以平定。规模虽小，却是帝国东南防线衰朽的第一个信号。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响：</strong>揭示了唐末军事的空洞化——整个浙东驻军不足三百，根本无力应对。更重要的是，平叛中使用的蕃族骑兵，预示了此后沙陀、契丹等游牧力量将成为中原争霸的关键。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">868—869年</div>
+      <div class="timeline-title">庞勋之乱 <span class="event-tag tag-war">战争</span></div>
+      <div class="timeline-body">
+        八百徐州戍卒在桂林守边六年，思乡心切加上将官欺压，推举庞勋兵变北归。一路吸纳流民，声势浩大，"拥众二十万"，攻占淮南十余州，截断漕运命脉。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响：</strong>漕运中断动摇了朝廷根本。更深远的是，十七岁的朱温和十三岁的李克用（沙陀首领之子），都在这乱局的边缘目睹了一切。他们日后的鏖战，早在这一年已悄然埋线。《新唐书》总结："唐亡于黄巢，而祸基于桂林。"
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot red" style="border-color:var(--vermillion)"></div>
+      <div class="timeline-year">875—884年</div>
+      <div class="timeline-title">黄巢起义 <span class="event-tag tag-war">战争</span> <span class="event-tag tag-change">历史转折</span></div>
+      <div class="timeline-body">
+        落第秀才黄巢从盐贩起兵，以流动战术转战大半个中国，878年渡过长江，879年攻入广州，880年攻陷长安，自称"大齐皇帝"。诗云："待到秋来九月八，我花开后百花杀。冲天香阵透长安，满城尽带黄金甲。"
+        <br><br>朝廷最终倚靠沙陀骑兵、将领朱温叛黄巢归唐，才将黄巢击败。884年黄巢在狼虎谷败亡。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响（极为深远）：</strong>黄巢一路洗劫关中，屠杀士族，彻底摧毁了唐代贵族政治的根基。与此同时，旧有的社会秩序崩塌，为草莽枭雄崛起开辟了历史空间。黄巢麾下的降将，日后多成割据一方的军阀。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot gold" style="border-color:var(--gold)"></div>
+      <div class="timeline-year">883—907年</div>
+      <div class="timeline-title">军阀混战时代 <span class="event-tag tag-politics">政治</span></div>
+      <div class="timeline-body">
+        黄巢败亡后，中国进入真正的群雄割据时代。北方出现朱温（梁）与李克用（晋/沙陀）的长达二十年对峙；西北有李茂贞占凤翔三度攻入长安；四川有王建；江淮有杨行密；浙江有钱镠；岭南有刘……唐朝天子形同傀儡。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响：</strong>军阀们对皇帝的废立构成了巨大威慑。904年朱温逼迫昭宗迁都洛阳，途中屠杀皇帝左右亲信，再令人冒充，"猫鼠同眠"。昭宗哭曰："朕今漂泊，不知竟落何所！"大唐的终结已是倒计时。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot red" style="border-color:var(--vermillion)"></div>
+      <div class="timeline-year">907年</div>
+      <div class="timeline-title">朱温篡唐建梁 <span class="event-tag tag-change">历史转折</span></div>
+      <div class="timeline-body">
+        朱温逼迫唐哀帝禅位，正式建立后梁，大唐三百年基业就此终结。五代第一朝开幕。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响：</strong>"五代"正式开始。朱温完成了从私盐贩→黄巢降将→唐朝节度使→篡唐皇帝的惊天逆袭，成为"唐宋转型"中旧贵族体制彻底崩塌的标志性事件。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot gold" style="border-color:var(--gold)"></div>
+      <div class="timeline-year">912—923年</div>
+      <div class="timeline-title">梁晋之争与后唐灭梁 <span class="event-tag tag-war">战争</span></div>
+      <div class="timeline-body">
+        912年朱温被亲子朱友珪弑杀，后梁内乱。李克用之子李存勗（后唐庄宗）趁势出击，先得魏博，后渡黄河，923年灭后梁，建立后唐。王彦章等后梁名将力战至最后。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响：</strong>欧阳修的点评精准："唐能破梁而得天下者，以先得魏而尽有河北兵也。"魏博的归附是战略关键。此后李存勗却沉溺声色、重用伶人，死于兵变，"成也戏剧，败也戏剧"。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot jade" style="border-color:var(--jade)"></div>
+      <div class="timeline-year">936年</div>
+      <div class="timeline-title">石敬瑭割让燕云十六州 <span class="event-tag tag-change">历史转折</span></div>
+      <div class="timeline-body">
+        后晋开国皇帝石敬瑭以"儿皇帝"身份借契丹兵推翻后唐，代价是永久割让燕云十六州给契丹（辽国）。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响（极为深远）：</strong>燕云十六州是中原抵御北方游牧民族的天然屏障。一旦失去，华北平原此后数百年门户洞开。北宋终其一朝无力收复，直至明朝朱元璋才真正解决这一问题。这个决定影响了整整四百年的中国历史走向。
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot jade" style="border-color:var(--jade)"></div>
+      <div class="timeline-year">960年</div>
+      <div class="timeline-title">赵匡胤陈桥兵变，北宋建立 <span class="event-tag tag-change">历史终结</span></div>
+      <div class="timeline-body">
+        后周大将赵匡胤发动陈桥兵变，黄袍加身，建立北宋。979年宋太宗平定最后一个割据政权北汉，五代十国正式终结。
+      </div>
+      <div class="timeline-impact">
+        <strong>影响：</strong>赵匡胤深知武人专权是五代乱世的根源，建宋后"杯酒释兵权"，以文治武，彻底改变了中国政治的权力结构。这是五代乱世的最终历史遗产。
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 四、核心人物谱 -->
+  <div class="section-header">
+    <div class="section-number">肆</div>
+    <div class="section-title">核心人物谱：乱世的面孔</div>
+  </div>
+
+  <p>这本书最精彩的部分，是它拒绝将历史人物简单地贴上"英雄"或"恶棍"的标签。王宏杰笔下的每一个人物，都是有血有肉、身不由己的乱世生存者。</p>
+
+  <br>
+
+  <div class="persons-grid">
+
+    <div class="person-card tyrant">
+      <div class="person-name">朱温</div>
+      <div class="person-title">后梁太祖 · 852—912</div>
+      <div class="person-body">
+        从砀山农家子弟到私盐贩，再到黄巢降将、唐朝节度使，最后篡唐称帝。宋人史书将他描绘成残暴好色的代名词，但作者指出这是片面叙事。朱温在乱世中展现了过人的军事才能和领袖魅力，也执行了一些利于民生的政策。
+      </div>
+      <div class="person-quote">
+        "晚唐五代枭雄的共性：以暴力立足，以人心驭众，最终败于家族内乱。"
+      </div>
+      <div class="person-verdict">历史评价：功过各半，被传统史家刻意抹黑。</div>
+    </div>
+
+    <div class="person-card warrior">
+      <div class="person-name">李克用</div>
+      <div class="person-title">晋王 · 沙陀人 · 856—908</div>
+      <div class="person-body">
+        沙陀族首领之子，因镇压庞勋之乱立功，因骄兵问题被朝廷打压，后成割据晋阳的一方之主。独眼龙的形象深入人心。与朱温是宿命之敌——"上源驿之变"差点被朱温暗杀，此后两人数十年征战不休。
+      </div>
+      <div class="person-quote">
+        "上源驿大雨中，李克用被侍从裹在茵幕里，借着闪电逃出城去。那一夜，他欠了朱温一个仇。"
+      </div>
+      <div class="person-verdict">历史地位：沙陀骑兵是五代最强军事力量的核心，影响延续至后唐。</div>
+    </div>
+
+    <div class="person-card ruler">
+      <div class="person-name">钱镠</div>
+      <div class="person-title">吴越国王 · 852—932</div>
+      <div class="person-body">
+        从走私贩夫起家，建立吴越，却是五代十国中国祚最长、最稳定的政权。秘诀：始终向中原称臣，专注经济发展，不争一朝皇帝之名。其父曾警告他："三面受敌，恐祸及吾家。"这番话让他一生谨慎。
+      </div>
+      <div class="person-quote">
+        "陌上花开，可缓缓归矣。"——钱镠写给妻子的家书，至今流传。
+      </div>
+      <div class="person-verdict">历史意义：证明了乱世中"不当皇帝"也是一种战略。</div>
+    </div>
+
+    <div class="person-card ruler">
+      <div class="person-name">杨行密</div>
+      <div class="person-title">吴王 · 852—905</div>
+      <div class="person-body">
+        从大力士到江淮霸主，以铁血与柔情并重闻名。能容纳叛将，能宽恕败将，是五代初期南方最重要的政治体"吴国"的缔造者。其与朱温的南北对峙，被书中以"修昔底德陷阱"比喻——两个体量相近的强权，必然走向冲突。
+      </div>
+      <div class="person-quote">
+        "扬州夺回后，杨行密下令：不许侵扰百姓，敢有劫掠者斩。"
+      </div>
+      <div class="person-verdict">历史意义：南方政权的奠基者，南唐的前身。</div>
+    </div>
+
+    <div class="person-card nomad">
+      <div class="person-name">耶律阿保机</div>
+      <div class="person-title">辽太祖 · 872—926</div>
+      <div class="person-body">
+        契丹部落领袖，趁中原大乱统一草原，建立辽国。他是五代乱世中最具战略眼光的局外人——中原诸国互相消耗，他坐看渔利，积蓄力量。最终正是他的子孙接受了石敬瑭割让的燕云十六州。
+      </div>
+      <div class="person-quote">
+        "听说李存勗宫婢二千、乐官千人，我便举家断酒，解放鹰犬。若我所为似他，亦应不能持久矣。"
+      </div>
+      <div class="person-verdict">历史意义：五代乱世最大的战略获益者，为后来宋辽格局奠基。</div>
+    </div>
+
+    <div class="person-card warrior">
+      <div class="person-name">黄巢</div>
+      <div class="person-title">大齐皇帝 · ?—884</div>
+      <div class="person-body">
+        多次落第的读书人、私盐贩，带着"满城尽带黄金甲"的愤怒席卷天下。他的军队是流动战争机器，从山东到广州，从广州到长安，无不伴随着毁灭。最后在狼虎谷败亡。关于他是否在天津桥上孤老一生，历史留下了一个神秘的悬案。
+      </div>
+      <div class="person-quote">
+        "待到秋来九月八，我花开后百花杀。"
+      </div>
+      <div class="person-verdict">历史功过：摧毁了唐代旧贵族秩序，为草根阶层政治崛起开路。</div>
+    </div>
+
+    <div class="person-card warrior">
+      <div class="person-name">李存孝</div>
+      <div class="person-title">晋军第一猛将</div>
+      <div class="person-body">
+        李克用最出色的义子，被誉为"天下第一勇将"，百战百胜。但因封赏不公的积怨、义兄弟的谗言离间，最终叛父，被李克用用车裂之刑处死。一个乱世中天才与悲剧并存的典型。
+      </div>
+      <div class="person-quote">
+        "怨、怒、怕，三种情绪纠结之下，李存孝选择了最错误的道路。"
+      </div>
+      <div class="person-verdict">历史悲剧：人才培养与权力结构的矛盾，是五代反复上演的悲剧。</div>
+    </div>
+
+    <div class="person-card scholar">
+      <div class="person-name">罗绍威</div>
+      <div class="person-title">魏博节度使 · 879—910</div>
+      <div class="person-body">
+        最具文人气质的割据者。坐拥军事重镇魏博，却"形貌魁伟，攻笔札，晓音律"，与朱温结盟、借刀消灭骄兵，却感叹"合六州四十三县铁，不能为此错也"——意为用尽天下铁，也无法弥补引虎入室的错误。年仅三十四岁便郁郁而终。
+      </div>
+      <div class="person-quote">
+        "卿本诗人，奈何为王？"
+      </div>
+      <div class="person-verdict">历史意义：文人在乱世的困境缩影——才气无处施展，只能在权力夹缝中煎熬。</div>
+    </div>
+
+    <div class="person-card scholar">
+      <div class="person-name">王建</div>
+      <div class="person-title">前蜀开国皇帝 · 847—918</div>
+      <div class="person-body">
+        砀山盗驴贼出身，辗转成为四川霸主，建立前蜀。书中以"草根逆袭的标准样本"描述他。他的成功密码：善纳义子、疑人亦能用人、对人才保持足够的宽容度——与不能容人的成汭形成鲜明对比。
+      </div>
+      <div class="person-quote">
+        "为什么是四川？因为那是乱世里最后一块有险可守、有粮可食的净土。"
+      </div>
+      <div class="person-verdict">历史意义：前蜀成为西南文化的保护伞，大量中原文人避乱入蜀。</div>
+    </div>
+
+  </div>
+
+  <!-- 五、三大核心战争与影响 -->
+  <div class="section-header">
+    <div class="section-number">伍</div>
+    <div class="section-title">三场改变天下格局的战争</div>
+  </div>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>战争</th>
+        <th>时间</th>
+        <th>主要对手</th>
+        <th>转折原因</th>
+        <th>深远影响</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>黄巢攻入长安</strong></td>
+        <td>880年</td>
+        <td>黄巢 vs 唐朝廷</td>
+        <td>唐朝廷无兵可调，靠沙陀骑兵平乱</td>
+        <td>士族阶层被屠戮殆尽，贵族政治终结</td>
+      </tr>
+      <tr>
+        <td><strong>上源驿之变</strong></td>
+        <td>883年</td>
+        <td>朱温 vs 李克用</td>
+        <td>酒宴暗杀未遂，两人成宿命之仇</td>
+        <td>梁晋争霸格局形成，决定了五代初期政治走向</td>
+      </tr>
+      <tr>
+        <td><strong>梁晋决战</strong></td>
+        <td>923年</td>
+        <td>李存勗 vs 后梁</td>
+        <td>先得魏博、渡河奇袭，后梁速崩</td>
+        <td>后唐建立，五代中期格局重塑；李存勗随即荒政被杀</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box">
+    <p>
+      这本书反复揭示一个规律：在五代战争中，<strong>骑兵是决定性力量</strong>，而掌握骑兵的往往是游牧民族——沙陀人、契丹人。这不是偶然。安史之乱以后，中原王朝日益依赖游牧雇佣兵平叛，导致战略上的致命依赖。最终，石敬瑭以"儿皇帝"换取契丹骑兵，割让燕云十六州，是这个历史逻辑的极端体现。
+    </p>
+    <p class="insight-source">——这也解释了为何北宋始终"积贫积弱"：失去燕云屏障的汉地农业政权，对骑兵天然处于劣势。</p>
+  </div>
+
+  <!-- 六、政治变换的深层逻辑 -->
+  <div class="section-header">
+    <div class="section-number">陆</div>
+    <div class="section-title">政治变换的深层逻辑：为何皇帝如走马灯？</div>
+  </div>
+
+  <p>五代五十三年，换了十几个皇帝，其中十一次通过非正常手段完成。这不是偶然，而是结构性问题。</p>
+
+  <br>
+
+  <div class="callout">
+    <div class="callout-icon">⚔️</div>
+    <div class="callout-body">
+      <strong>骄兵悍将问题</strong>：唐末藩镇的军队往往"父子相袭、兄弟同军"，节度使是将军的主君，但将军们随时可以"逐帅"。朱温手下有能征善战的猛将，但一旦帝国内部出现继承危机，这些将领立刻成为政变工具。五代每一次皇权更替，几乎都有将领在其中扮演关键角色。
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">👑</div>
+    <div class="callout-body">
+      <strong>义子制度的悖论</strong>：五代枭雄普遍大量收养义子，作为军事力量的可靠来源。但义子与亲子的权力竞争，也成为内乱的根源。朱温死于亲子之手；李克用的义子李存孝最终反叛；王建一生多疑，对义子的处置是他统治的核心难题。
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🎭</div>
+    <div class="callout-body">
+      <strong>文人无用武之地的悲剧</strong>：书中有专门篇章写乱世文人。敬翔、罗隐、韦庄……这些才华横溢的文人，在乱世中要么被迫投奔军阀，要么潦倒一生。罗绍威是其中最悲情的例子——他最终感叹，用整个魏博的铁，也无法弥补自己引朱温入境的错误。
+    </div>
+  </div>
+
+  <!-- 七、唐宋转型：乱世的历史遗产 -->
+  <div class="section-header">
+    <div class="section-number">柒</div>
+    <div class="section-title">乱世的历史遗产：从唐到宋，什么变了？</div>
+  </div>
+
+  <p>这是全书最重要的宏观视角。五代的乱，不是没有意义的乱，而是孕育着深刻历史变革的乱。</p>
+
+  <br>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th>唐代体制</th>
+        <th>经过五代乱世</th>
+        <th>宋代新格局</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>政治权力</strong></td>
+        <td>贵族世家主导</td>
+        <td>贵族被黄巢屠戮，藩镇摧毁旧秩序</td>
+        <td>科举官僚取代贵族，寒门崛起</td>
+      </tr>
+      <tr>
+        <td><strong>经济重心</strong></td>
+        <td>关中、中原</td>
+        <td>北方战乱，南方相对稳定</td>
+        <td>经济重心南移至江南，延续至今</td>
+      </tr>
+      <tr>
+        <td><strong>军事结构</strong></td>
+        <td>藩镇节度使割据</td>
+        <td>骄兵祸乱，武人专权</td>
+        <td>以文制武，禁军收归中央</td>
+      </tr>
+      <tr>
+        <td><strong>文化格局</strong></td>
+        <td>首都文化为核心</td>
+        <td>战乱中文人四散，文化传播各地</td>
+        <td>地方文化多元繁荣，印刷术普及</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <p>王宏杰引用了美剧《权力的游戏》中"小指头"的名言："对于一些人而言，混乱并非深渊，而是阶梯（Chaos isn't a pit, Chaos is a ladder）。"五代乱世中，几乎所有成功的开国君主都出身社会底层——这在秦汉以来的历史中是罕见的集中爆发。这场阶层大洗牌，是中国走向宋代更"现代"社会结构的前提。</p>
+
+  <!-- 八、读书路径建议 -->
+  <div class="section-header">
+    <div class="section-number">捌</div>
+    <div class="section-title">读书路径建议：如何高效读完这本书？</div>
+  </div>
+
+  <div class="reading-path">
+    <div class="reading-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>先读引言（约20分钟）</h4>
+        <p>《乱世与人心》一章建立整体历史框架，解释"为何五代被遗忘"，以及作者的写作视角——关注个人命运而非帝王将相。读完引言，你就已经掌握了读全书的"钥匙"。</p>
+      </div>
+    </div>
+    <div class="reading-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>按"时间线"读前三章（裘甫、庞勋、黄巢）</h4>
+        <p>这是历史背景章节，建立时间感和因果链。黄巢章节写得尤其精彩——从诗人愤青到流亡帝王，是全书叙述最有张力的段落之一。</p>
+      </div>
+    </div>
+    <div class="reading-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>重点精读朱温、李克用两章</h4>
+        <p>这两章是全书的"主轴"。朱温章尤其值得细读——作者试图还原一个被史书刻意丑化的复杂历史人物；李克用章中的"上源驿之变"描写堪称全书叙事高峰。</p>
+      </div>
+    </div>
+    <div class="reading-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>选读感兴趣的人物章节</h4>
+        <p>本书结构松散而自由，各人物章节相对独立。喜欢军事史的读者可选读李存孝、王彦章章节；对文化史感兴趣的可读罗绍威、罗隐、韦庄章节；对地方政治感兴趣的可读钱镠、王审知、马殷章节。</p>
+      </div>
+    </div>
+    <div class="reading-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>最后读"乱世文人"和"乱世武人"两组专题</h4>
+        <p>书末的两组专题章节是作者写作功力的集中体现，以群像方式展现乱世中不同人生选择的命运轨迹，读完可与全书形成对照与升华。</p>
+      </div>
+    </div>
+    <div class="reading-step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h4>参考附录地图与年表</h4>
+        <p>书末附有"唐末五代初主要割据势力分布图（883—923）"和"晚唐至五代初大事年表（859—923）"，建议在阅读过程中反复对照，帮助厘清错综复杂的地缘政治关系。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 九、与《太平年》对照阅读 -->
+  <div class="section-header">
+    <div class="section-number">玖</div>
+    <div class="section-title">与《太平年》对照阅读：历史坐标指南</div>
+  </div>
+
+  <div class="drama-box">
+    <h4>📺 &nbsp; 如何用此书读懂《太平年》</h4>
+    <p>
+      《太平年》的故事背景设定在五代乱世，剧中的政权更迭、军阀割据、文臣武将的抉择，都能在本书中找到历史原型。以下是几个关键的对应关系：
+    </p>
+  </div>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>《太平年》叙事元素</th>
+        <th>历史对照</th>
+        <th>本书参考章节</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>两大势力长期对峙</td>
+        <td>朱温（梁）与李克用（晋）的宿命对抗</td>
+        <td>朱温章 · 李克用章</td>
+      </tr>
+      <tr>
+        <td>武将义子的忠诚与背叛</td>
+        <td>李存孝叛父被杀、李克用义子制度</td>
+        <td>李存孝章 · 乱世武人章</td>
+      </tr>
+      <tr>
+        <td>文臣在乱世中的两难</td>
+        <td>敬翔、罗隐等人的乱世困境</td>
+        <td>乱世文人章</td>
+      </tr>
+      <tr>
+        <td>小势力在大国夹缝中求存</td>
+        <td>荆南高季兴、杜洪等长江中游小军阀的命运</td>
+        <td>滚滚长江里的失败者章</td>
+      </tr>
+      <tr>
+        <td>外来游牧力量的介入</td>
+        <td>沙陀骑兵、契丹崛起</td>
+        <td>李克用章 · 耶律阿保机章</td>
+      </tr>
+      <tr>
+        <td>女性在权力中心的处境</td>
+        <td>书中多处提及乱世中被淹没的女性声音</td>
+        <td>裘甫章（女兵）· 后记</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 十、一句话总结 -->
+  <div class="divider">✦ &nbsp; &nbsp; ✦ &nbsp; &nbsp; ✦</div>
+
+  <div class="insight-box">
+    <p>
+      王宏杰这本书最终想说的，其实不是"谁赢了谁输了"，而是一个永恒的问题：在时代的巨大压力下，一个人能不能保持自己？裘甫的盐贩们想回家，庞勋的徐州兵想活着，罗绍威的诗人心想安定，李存孝的勇将心想公平……乱世中的每一个人，都在用自己的方式寻找答案。
+    </p>
+    <p>
+      <br>历史变了，人心没变。这也是为什么一千年后，我们读这段历史，仍然觉得无比熟悉。
+    </p>
+    <p class="insight-source">——写给每一位翻开这本书的读者</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>《乱世人心：从晚唐到五代》阅读指南</p>
+  <p style="margin-top:8px;font-size:12px;opacity:0.6;">王宏杰 著 · 四川人民出版社 · 2023 &nbsp;·&nbsp; 五代史三部曲 Ⅰ</p>
+</footer>
+
+</body>
+</html>
